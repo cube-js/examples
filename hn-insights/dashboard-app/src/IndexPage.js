@@ -180,52 +180,6 @@ const IndexPage = ({ cubejsApi }) => {
           render={renderChart(velocityListRender)}
         />
       </DashboardItem>
-      <DashboardItem size={12} title="Score on /newest page">
-        <QueryRenderer
-          query={{
-            measures: ["Events.scoreChange"],
-            timeDimensions: [
-              {
-                dimension: "Events.timestamp",
-                granularity: "hour",
-                dateRange: "Today"
-              }
-            ],
-            filters: [
-              {
-                dimension: "Events.page",
-                operator: "equals",
-                values: ["newest"]
-              }
-            ]
-          }}
-          cubejsApi={cubejsApi}
-          render={renderChart(lineRender)}
-        />
-      </DashboardItem>
-      <DashboardItem size={12} title="Karma on /newest page">
-        <QueryRenderer
-          query={{
-            measures: ["Events.karmaChange"],
-            timeDimensions: [
-              {
-                dimension: "Events.timestamp",
-                granularity: "hour",
-                dateRange: "Today"
-              }
-            ],
-            filters: [
-              {
-                dimension: "Events.page",
-                operator: "equals",
-                values: ["newest"]
-              }
-            ]
-          }}
-          cubejsApi={cubejsApi}
-          render={renderChart(lineRender)}
-        />
-      </DashboardItem>
     </Dashboard>
   );
 };
