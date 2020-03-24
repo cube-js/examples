@@ -4,11 +4,6 @@ import Menu from '@material-ui/core/Menu';
 import MenuItem from '@material-ui/core/MenuItem';
 import MoreVertIcon from '@material-ui/icons/MoreVert';
 
-const options = [
-  'Edit',
-  'Delete'
-];
-
 const ITEM_HEIGHT = 48;
 
 export default function DotsMenu({ options }) {
@@ -21,7 +16,7 @@ export default function DotsMenu({ options }) {
 
   const handleClose = (callback) => {
     setAnchorEl(null);
-    callback();
+    callback && callback();
   };
 
   return (
@@ -39,7 +34,7 @@ export default function DotsMenu({ options }) {
         anchorEl={anchorEl}
         keepMounted
         open={open}
-        onClose={handleClose}
+        onClose={() => handleClose() }
         PaperProps={{
           style: {
             maxHeight: ITEM_HEIGHT * 4.5,
